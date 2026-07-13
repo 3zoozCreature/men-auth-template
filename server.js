@@ -8,7 +8,7 @@ dns.setServers(["8.8.8.8", "1.1.1.1"])
 const mongoose = require("mongoose");
 const methodOverride = require("method-override");
 const morgan = require("morgan");
-
+const authCtrl = require('./controllers/auth')
 // Set the port from environment variable or default to 3000
 const port = process.env.PORT ? process.env.PORT : "3000";
 
@@ -26,8 +26,18 @@ app.use(methodOverride("_method"));
 app.use(morgan('dev'));
 
 app.get('/', (req, res) => {
-    res.render('home.ejs')
+    res.send('hello')
 })
+
+app.get('/auth/home', authCtrl.home)
+
+app.get('/auth/sign-up', authCtrl.showSignUpForm)
+
+app.post('/auth/sign-up', authCtrl.signUp)
+
+app.get('/auth/sign-in', authCtrl.showSignInForm)
+
+app.post('/auth/sign-in', authCtrl.signIn)
 
 app.listen(port, () => {
   console.log(`The express app is ready on port ${port}!`);
